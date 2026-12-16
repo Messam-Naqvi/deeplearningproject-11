@@ -1,35 +1,76 @@
-# APTOS 2019 diabetic retinopathy grading
+<p align="center"><img src="docs/banner.svg" alt="Retinopathy grading: EfficientNetV2 with an ordinal head" width="100%"></p>
 
-Course project (deep learning). A single Kaggle notebook, `91-working.ipynb`, that grades retinal fundus images into the five diabetic retinopathy severity levels (0 to 4) from the APTOS 2019 Blindness Detection data.
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white">
+  <img alt="timm" src="https://img.shields.io/badge/timm-EfficientNetV2--S-0B1220?style=flat-square">
+  <img alt="Kaggle" src="https://img.shields.io/badge/Kaggle-Tesla%20T4-20BEFF?style=flat-square&logo=kaggle&logoColor=white">
+  <img alt="Course project" src="https://img.shields.io/badge/type-course%20project-A78BFA?style=flat-square">
+</p>
 
-## Approach
+Grades retinal fundus photos into the five diabetic retinopathy severity levels (0 to 4) from the APTOS 2019 Blindness Detection data. One notebook, `91-working.ipynb`, written for a deep learning course and run on Kaggle.
 
-Severity grades are ordered, so the notebook treats the task as ordinal regression instead of plain 5-way classification. The model is a `tf_efficientnetv2_s` backbone from `timm` with a custom head that predicts K-1 binary "is the grade above k" outputs (the CORAL formulation). The predicted grade is the number of outputs above 0.5. The loss is weighted by inverse class frequency to offset the imbalance in the training labels.
+The grades are ordered, so the model predicts ordinal thresholds instead of picking one of five unrelated classes. A grade 4 mistaken for a 3 should cost less than a 4 mistaken for a 0, and the loss and the metric (quadratic weighted kappa) both reflect that.
 
-Preprocessing crops the black border around each fundus photo and applies Ben Graham's local-colour normalisation (a Gaussian-blur subtraction), then resizes to 384x384. All images are preprocessed once and cached, so training epochs do not decode PNGs again.
+| Best epoch (13) | After threshold tuning | Validation accuracy | Validation QWK |
+| :---: | :---: | :---: | :---: |
+| **0.9135** QWK | **0.9204** QWK | **0.7708** | **0.9124** |
 
-Other pieces in the notebook:
+These are validation-fold scores from one run, as printed in the notebook. They are not a leaderboard result.
 
-- stratified k-fold split, mixed-precision training, OneCycleLR schedule, early stopping on quadratic weighted kappa (QWK)
-- albumentations augmentations and a class-balanced sampler
-- decision thresholds tuned on the validation fold after training
-- test-time augmentation for the final predictions
-- Grad-CAM visualisations, one example per severity class
+<p align="center"><img src="docs/training-curves.png" alt="Training and validation loss, and validation QWK per epoch" width="100%"></p>
 
-## Results recorded in the notebook
+## How it works
 
-These are the numbers printed in the saved outputs, from a single run on a Kaggle Tesla T4. They are validation-fold scores, not a leaderboard result.
+```mermaid
+flowchart LR
+    A[Fundus PNG] --> B[Crop black border]
+    B --> C[Ben Graham<br/>colour normalisation]
+    C --> D[384x384, cached]
+    D --> E[Augment +<br/>balanced sampler]
+    E --> F[EfficientNetV2-S<br/>timm backbone]
+    F --> G[CORAL head<br/>K-1 ordinal logits]
+    G --> H[Tuned thresholds]
+    H --> I[Grade 0-4]
+```
 
-| Stage | Validation QWK |
-| --- | --- |
-| Best epoch (epoch 13) | 0.9135 |
-| After threshold tuning | 0.9204 |
+<table>
+<tr>
+<td width="50%" valign="top">
 
-Final check with the tuned thresholds: accuracy 0.7708, QWK 0.9124.
+**Ordinal head.** CORAL predicts K-1 binary "is the grade above k" outputs. The predicted grade is how many are above 0.5. The loss is weighted by inverse class frequency to offset the label imbalance.
 
-## Running it
+</td>
+<td width="50%" valign="top">
 
-The notebook was written for Kaggle and expects the competition data under `/kaggle/input` and writes `best_model.pth` and `thresholds.json` to `/kaggle/working`. The images are not in this repository. To run it elsewhere, download the data from the [APTOS 2019 competition](https://www.kaggle.com/c/aptos2019-blindness-detection) and change the paths in the `CFG` class. It needs PyTorch, `timm`, `albumentations`, OpenCV, scikit-learn, pandas and tqdm, and a CUDA GPU in practice.
+**Thresholds tuned afterwards.** The model outputs a continuous score. Cut points between grades are re-fitted on the validation fold, which lifted QWK from 0.9135 to 0.9204.
+
+<img src="docs/threshold-tuning.png" alt="Validation scores against the optimised thresholds" width="100%">
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary>Training and inference details</summary>
+
+<br>
+
+- `tf_efficientnetv2_s` from `timm`, input 384x384, effective batch size 32 (8 with 4 accumulation steps), learning rate 3e-4 with OneCycleLR, 20 epochs maximum and early stopping on QWK (patience 5).
+- Mixed-precision training, albumentations augmentations, a class-balanced sampler, and stratified k-fold splits.
+- All 5,590 images are preprocessed once and cached, so epochs do not re-decode PNGs.
+- Test-time augmentation for the final predictions.
+- Grad-CAM is implemented in the notebook, with one example per severity class. The retinal images stay in the notebook output and are not copied here, because they come from a competition dataset.
+
+</details>
+
+## Run it
+
+The notebook expects the competition data under `/kaggle/input` and writes `best_model.pth` and `thresholds.json` to `/kaggle/working`. The images are not in this repository.
+
+1. Get the data from the [APTOS 2019 competition](https://www.kaggle.com/c/aptos2019-blindness-detection).
+2. Change the paths in the `CFG` class if you are not on Kaggle.
+3. Install `torch`, `timm`, `albumentations`, `opencv-python`, `scikit-learn`, `pandas` and `tqdm`, and use a CUDA GPU.
 
 ## References
 
