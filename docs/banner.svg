@@ -14,15 +14,15 @@
 <text x="56" y="70" font-size="18" fill="#5EEAD4" class="mono kick" letter-spacing="1.5">DEEP LEARNING / COURSEWORK</text>
 <text x="56" y="140" font-size="56" font-weight="700" fill="#E6EDF3" class="title">Retinopathy grading</text>
 <text x="56" y="188" font-size="22" fill="#8B9BB4" class="tag">EfficientNetV2 with an ordinal head, graded 0 to 4 from fundus images</text>
-<g class="art"><g transform="translate(930,120)">
-  <circle r="84" fill="#0B1220" stroke="#5EEAD4" stroke-width="2"/>
-  <circle r="62" fill="none" stroke="#26334F" stroke-width="2"/>
-  <path d="M-60 -8 C-30 -30 10 -24 50 -50 M-60 10 C-24 22 18 14 56 38 M-20 0 C-4 -20 20 -4 52 -14" fill="none" stroke="#A78BFA" stroke-width="2" opacity="0.8"/>
-  <circle cx="-34" cy="2" r="10" fill="#FBBF24" opacity="0.9"/>
-  <circle cx="30" cy="-30" r="14" fill="#FBBF24" opacity="0.0"><animate attributeName="opacity" values="0;0.7;0" dur="3.2s" repeatCount="indefinite"/></circle>
-  <line x1="-84" y1="0" x2="84" y2="0" stroke="#5EEAD4" stroke-width="2" opacity="0.7">
-    <animate attributeName="y1" values="-78;78;-78" dur="4.5s" repeatCount="indefinite"/><animate attributeName="y2" values="-78;78;-78" dur="4.5s" repeatCount="indefinite"/></line>
-  <circle cx="-80" cy="112" r="6" fill="#5EEAD4"/><circle cx="-40" cy="112" r="6" fill="#5EEAD4"/><circle cx="0" cy="112" r="6" fill="#5EEAD4"/><circle cx="40" cy="112" r="6" fill="#26334F"/><circle cx="80" cy="112" r="6" fill="#26334F"/>
-  <text x="0" y="138" text-anchor="middle" font-size="12" fill="#8B9BB4" class="mono">grade 0 - 4</text>
+<g class="art"><g transform="translate(930,104)">
+  <circle r="70" fill="#0B1220" stroke="#5EEAD4" stroke-width="2"/>
+  <circle r="52" fill="none" stroke="#26334F" stroke-width="2"/>
+  <path d="M-50 -6 C-25 -25 8 -20 42 -42 M-50 8 C-20 18 15 12 47 32 M-17 0 C-3 -17 17 -3 44 -12" fill="none" stroke="#A78BFA" stroke-width="2" opacity="0.8"/>
+  <circle cx="-28" cy="2" r="8" fill="#FBBF24" opacity="0.9"/>
+  <circle cx="25" cy="-25" r="12" fill="#FBBF24" opacity="0.0"><animate attributeName="opacity" values="0;0.7;0" dur="3.2s" repeatCount="indefinite"/></circle>
+  <line x1="-70" y1="0" x2="70" y2="0" stroke="#5EEAD4" stroke-width="2" opacity="0.7">
+    <animate attributeName="y1" values="-64;64;-64" dur="4.5s" repeatCount="indefinite"/><animate attributeName="y2" values="-64;64;-64" dur="4.5s" repeatCount="indefinite"/></line>
+  <circle cx="-60" cy="92" r="5" fill="#5EEAD4"/><circle cx="-30" cy="92" r="5" fill="#5EEAD4"/><circle cx="0" cy="92" r="5" fill="#5EEAD4"/><circle cx="30" cy="92" r="5" fill="#26334F"/><circle cx="60" cy="92" r="5" fill="#26334F"/>
+  <text x="0" y="116" text-anchor="middle" font-size="12" fill="#8B9BB4" class="mono">grade 0 - 4</text>
 </g></g>
 </svg>

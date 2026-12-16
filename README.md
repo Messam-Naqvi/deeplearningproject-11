@@ -24,14 +24,10 @@ These are validation-fold scores from one run, as printed in the notebook. They 
 
 ```mermaid
 flowchart LR
-    A[Fundus PNG] --> B[Crop black border]
-    B --> C[Ben Graham<br/>colour normalisation]
-    C --> D[384x384, cached]
-    D --> E[Augment +<br/>balanced sampler]
-    E --> F[EfficientNetV2-S<br/>timm backbone]
-    F --> G[CORAL head<br/>K-1 ordinal logits]
-    G --> H[Tuned thresholds]
-    H --> I[Grade 0-4]
+    A[Fundus image] --> B[Crop and Ben Graham<br/>normalise, 384px]
+    B --> C[EfficientNetV2-S]
+    C --> D[CORAL head<br/>K-1 logits]
+    D --> E[Tuned thresholds<br/>grade 0-4]
 ```
 
 <table>
